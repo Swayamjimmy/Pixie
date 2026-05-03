@@ -116,9 +116,10 @@ app.post("/api/images/:id/caption", async (req, res) => {
   const blob = new Blob([imageBuffer]);
 
   const result = await hf.imageToText({
-    data: blob,
-    model: "nlpconnect/vit-gpt2-image-captioning",
-  });
+  data: blob,
+  model: "Salesforce/blip-image-captioning-base",
+  provider: "hf-inference",
+});
 
   const caption = result.generated_text || "No caption generated";
 
@@ -133,3 +134,6 @@ app.post("/api/images/:id/caption", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+
+

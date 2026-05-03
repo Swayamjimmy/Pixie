@@ -34,14 +34,14 @@ const worker = new Worker(
     let tags: string[] = [];
     try {
       const imageBuffer = fs.readFileSync(filePath);
-      const blob = new Blob([imageBuffer]);
+      const blob = new Blob([imageBuffer], { type: "image/jpeg" });
       const classifications = await hf.imageClassification({
         data: blob,
         model: "google/vit-base-patch16-224",
       });
       tags = classifications.slice(0, 5).map((c) => c.label);
     } catch (err) {
-      console.warn(`AI tagging failed for job ${job.id}:`, (err as Error).message);
+        console.warn(`AI tagging failed for job ${job.id}:`, err);
     }
 
     await prisma.imageFile.update({

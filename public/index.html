@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Processing Pipeline</title>
+  <style>
+    /* Reset all default margins and paddings */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+    h1 { text-align: center; margin-bottom: 0.5rem; font-size: 1.8rem; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 2rem; font-size: 0.95rem; }
+
+    /* Drag-and-drop upload zone */
+    .upload-zone {
+      border: 2px dashed #475569; border-radius: 12px; padding: 3rem;
+      text-align: center; cursor: pointer; transition: all 0.2s;
+      max-width: 600px; margin: 0 auto 2rem;
+    }
+    .upload-zone:hover, .upload-zone.dragover { border-color: #3b82f6; background: #1e293b; }
+    .upload-zone p { font-size: 1.1rem; color: #94a3b8; }
+    .upload-zone input { display: none; }
+
+    /* Gallery grid for image cards */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .card { background: #1e293b; border-radius: 12px; padding: 1.2rem; border: 1px solid #334155; }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 0.9rem; margin-bottom: 0.4rem; word-break: break-all; }
+    .card .meta { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.5rem; }
+
+    /* Color-coded status pills */
+    .status { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .status.PENDING { background: #fbbf24; color: #1e293b; }
+    .status.PROCESSING { background: #3b82f6; color: white; }
+    .status.COMPLETED { background: #22c55e; color: white; }
+    .status.FAILED { background: #ef4444; color: white; }
+
+    /* AI tag pills */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .tag { background: #334155; color: #93c5fd; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; }
+
+    /* Action buttons */
+    .download-btn {
+      display: inline-block; margin-top: 0.5rem; padding: 0.4rem 1rem;
+      background: #3b82f6; color: white; border-radius: 6px;
+      text-decoration: none; font-size: 0.85rem; border: none; cursor: pointer;
+    }
+    .download-btn:hover { background: #2563eb; }
+    .savings { color: #22c55e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Media Processing Pipeline</h1>
+  <p class="subtitle">Upload images to process through the async pipeline (resize, compress, convert to WebP, AI tagging)</p>
+
+  <!-- Drag-and-drop upload area -->
+  <div class="upload-zone" id="uploadZone">
+    <p>Drag and drop images here, or click to select</p>
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+
+  <!-- Gallery grid populated by app.js -->
+  <div class="gallery" id="gallery"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
