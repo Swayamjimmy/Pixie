@@ -1,0 +1,43 @@
+services:
+  # Your app container - runs the Express API and BullMQ worker
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      # Use Docker network hostnames (postgres, redis) instead of localhost
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/imageprocessor?schema=public
+      REDIS_URL: redis://redis:6379
+      # Reads HF_TOKEN from the .env file on the host machine
+      HF_TOKEN: ${HF_TOKEN}
+      PORT: 3000
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  # PostgreSQL database service
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: imageprocessor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Redis cache and job queue service
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+# Named volumes persist data across container restarts
+volumes:
+  pgdata:
+  redisdata:
